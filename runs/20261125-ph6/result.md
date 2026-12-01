@@ -175,7 +175,7 @@
 
 ## 4. 文件与命令
 
-- **正式运行**（480f1065，原样入库 2714bcc0）：ph6_a.out、ph6_a_by_arm.csv（汇总接线错误，作证据）、ph6_a_fields.csv（逐场，对）、ph6_b.out、ph6_b_by_position.csv。日志在结果根 ph6_v1/run_a.log、run_b.log，带编号的表在 ph6_v1/a_fields_private.csv、b_outputs_private.csv、a_cells/。
+- **正式运行**（480f1065，原样入库 2714bcc0）：ph6_a.out、ph6_a_by_arm.csv（汇总接线错误，作证据）、ph6_a_fields.csv（逐场，对）、ph6_b.out、ph6_b_by_position.csv。日志在结果根 ph6_v1/run_a.log、run_b.log，带编号的表在 ph6_v1/a_fields_private.csv、b_outputs_private.csv、a_cells/。公开快照从 v5 起不含 ph6_a.out 与 ph6_b.out，见仓库根的 SNAPSHOT.md。
 - **事后**：
   - `nice -n 19 python -I -B runs/20261125-ph6/ph6.py regen-a` → ph6_a_v2.out、ph6_a_by_arm_v2.csv（b2df24c4；输入的 sha256 记在 .out 里）；
   - `nice -n 19 python -I -B runs/20261125-ph6/ph6.py regen-b` → ph6_b_v2.out、ph6_b_energy.csv（b2b7fb40）。regen-b 先核：ph6_b_by_position.csv = 私有表去掉 pair 列；ph6_b.out 各测试集的汇总段等于从 ph6_b_by_position.csv 重算的段（接线对）；每个位置的对是 decision.json 的；repair.json 的轮数、末轮 min J、g_inf、stop、iterations、ρ、ε 都与表相同。

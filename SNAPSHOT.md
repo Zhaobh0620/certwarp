@@ -1,5 +1,13 @@
 # Where this snapshot comes from
 
+## Snapshot v5 (the third commit)
+
+This commit (v5) is made on top of v4 (`8dd1837a`), which is not rewritten. It removes two files and adds notes on that removal (this section, one sentence in `runs/20261125-ph6/result.md` and one clause in `README.md`); every other file is as in v4, and the sections after this one describe v4 and v3 as they were.
+
+- **Removed** at the authors' decision: `runs/20261125-ph6/ph6_a.out` and `runs/20261125-ph6/ph6_b.out`, the text summaries that the formal PH6 run wrote for its items A and B. Both were pinned in v4; v5 holds 919 files, 167 of them pinned.
+- **What is still here.** `ph6_a.out` is the run's summary of item A, whose wiring was wrong (see `runs/20261125-ph6/result.md`). The numbers of item A come from `ph6_a_v2.out` and `ph6_a_by_arm_v2.csv`, made afterwards from the run's per-field table and per-cell files, which are not here; the field-level counts can be recomputed from `ph6_a_fields.csv`, the per-field table without the pair column, and `ph6_a.out` entered that step only by its sha256. The run's per-arm table with the same wiring error, `ph6_a_by_arm.csv`, is still here; its 'both TOTAL' row is set against the right values at the end of `ph6_a_v2.out`. The per-set blocks of `ph6_b.out` can be recomputed from the per-position table `ph6_b_by_position.csv`, which is here; `ph6_b_v2.out` was written after checking that they equal the recomputed blocks (its line `checks:`). `ph6_a_v2.out` and `ph6_b_v2.out` still give the sha256 of the two removed files as inputs, which cannot be checked in this tree; `ph6.py`, `result.md` and the v4 section below still name them.
+- **No longer in this tree.** The run's code records (commit `480f1065`; `dirty` false for item A and true for item B, the deviation discussed in section 1 item 3 of `runs/20261125-ph6/result.md` and in revision 6 of `runs/20261122-ms-d4/posthoc.md`), the run times and peak memory given in section 0 of that `result.md`, the key lists of item B's repair records, and the line recording when the run was released. The two files are kept unchanged in the authors' private repository.
+
 ## Snapshot v4 (the second commit)
 
 This section describes the second commit of this repository (v4), made on top of the first one (v3, `964aa199`), which is not rewritten. The sections after this one are the v3 text, kept as it was: their source commit, counts and lists describe v3. Where v4 differs, this section says so.

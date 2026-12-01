@@ -104,7 +104,8 @@ reads a directory outside the repository left out; see `SNAPSHOT.md`). We have r
 ## How this repository was produced
 
 This repository holds snapshots exported from the authors' internal repository by a white list: v3, its first
-commit, and v4, a second commit on top of it (see `SNAPSHOT.md`); the internal history is not published.
+commit, v4, a second commit on top of it, and v5, a third commit that removes two output files of PH6
+(see `SNAPSHOT.md`); the internal history is not published.
 The documents are working files of the project and keep its internal shorthand
 (BZ is the initials of the corresponding author) and references to internal files that are not published.
 For this release, wording that refers to internal tools was changed in 54 files (listed in `SNAPSHOT.md`);
