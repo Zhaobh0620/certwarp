@@ -1,5 +1,9 @@
 # Where this snapshot comes from
 
+## Snapshot v6 (the fourth commit)
+
+This commit (v6) is made on top of v5 (`9a02c019`), which is not rewritten. In two documents that are not pinned, a phrase that quoted the wording of an internal decision about PH6 now states that decision in plain words: line 4 of `runs/20261125-ph6/result.md` and the note at the start of revision 6 of `runs/20261122-ms-d4/posthoc.md`. `README.md` names v6 in its account of how this repository was produced. It also adds this section. v6 holds 919 files, 167 of them pinned, as v5 does; every other file is as in v5, and the sections after this one describe v5, v4 and v3 as they were.
+
 ## Snapshot v5 (the third commit)
 
 This commit (v5) is made on top of v4 (`8dd1837a`), which is not rewritten. It removes two files and adds notes on that removal (this section, one sentence in `runs/20261125-ph6/result.md` and one clause in `README.md`); every other file is as in v4, and the sections after this one describe v4 and v3 as they were.
