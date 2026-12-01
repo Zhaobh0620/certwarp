@@ -1,0 +1,19 @@
+== PH6 item B, extra descriptive numbers (asked by the review of 2026-11-25); records only: ph6_b_energy.csv, ph6_b_by_position.csv, line.json grids
+   code: {"head": "e75e70d876608a62116e9474e492db4efc688382", "dirty": false, "ph6_py": "f5be05b10a5af304709185fd337965dc26a2197666506604a4be587d1c2442f3", "ph6_lib": "7b39167d867c3e041ff02ba8c63d7c0f90e25a40afe90a241cff2eec0445efbb", "repair_py": "06a105076c82c5aad77ed5e4701c30bca6320547f9703ac38d3e04c1a2730cdb"}
+   input ph6_b_energy.csv: sha256 e4985c6c171e380870e2acfd99771d312cffdb3139c7ac40e457d07bbc4d5ba9
+   input ph6_b_by_position.csv: sha256 a672b2535028772e2bfe2c641349e92301db35f07a91d711c344ea0fa641071e
+   input b_outputs_private.csv: sha256 96c193c0f1f0ebf543ad63a5742bba4b267d3b3f53224cc31707432811406210
+
+-- OASIS hold-out: 50 outputs
+  round 0, min J on the penalised points at the start (inner.min_j_first, the pre-repair field): <= 0 in 50/50; n 50; min -9.937; q25 -4.768; median -3.448; q75 -2.979; max -2.179
+  round 0 energy: first n 50; min 1.237e+05; q25 1.995e+05; median 2.355e+05; q75 2.838e+05; max 5.289e+05; last n 50; min 106.5; q25 168.8; median 204.1; q75 254.4; max 1404
+  penalised cells (n_cells = touched_cells of the free nodes) as % of all cells, round 0: n 50; min 5.072; q25 6.081; median 6.656; q75 7.094; max 8.064
+  penalised cells (n_cells = touched_cells of the free nodes) as % of all cells, last round: n 50; min 5.072; q25 6.166; median 7.059; q75 11.41; max 17.67
+  face distance of the cell holding the minimum: n 50; min 16; q25 36; median 40.5; q75 49; max 69
+
+-- LPBA40 second test set: 17 outputs
+  round 0, min J on the penalised points at the start (inner.min_j_first, the pre-repair field): <= 0 in 17/17; n 17; min -10.54; q25 -5.168; median -4.405; q75 -3.389; max -2.332
+  round 0 energy: first n 17; min 7.635e+04; q25 1.48e+05; median 2.463e+05; q75 8.735e+05; max 3.582e+06; last n 17; min 28.59; q25 110.6; median 174.4; q75 237.1; max 8126
+  penalised cells (n_cells = touched_cells of the free nodes) as % of all cells, round 0: n 17; min 1.783; q25 3.925; median 4.318; q75 4.868; max 7.329
+  penalised cells (n_cells = touched_cells of the free nodes) as % of all cells, last round: n 17; min 1.783; q25 3.925; median 4.868; q75 7.613; max 12.45
+  face distance of the cell holding the minimum: n 17; min 25; q25 44; median 48; q75 56; max 79

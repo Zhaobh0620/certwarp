@@ -1,0 +1,35 @@
+== PH6 smoke B (development only): hs_v1 pre-repair fields (SHx24 field_0600.npz, tapered here) and repairs (RSHx24 repair.json, repair.npz)
+   the repaired field is not kept in hs_v1: rebuilt as tapered u with repair.npz's values at its nodes, checked against repair.json certificate.state_hash
+   code: {"head": "af47f2529ef701abf3664aa75579866699526623", "dirty": true, "ph6_py": "d3aef02bd240ac34598f2f5b73e3ea9b4cc4328242f2e2cbd6b429cb95c6c222", "ph6_lib": "7b39167d867c3e041ff02ba8c63d7c0f90e25a40afe90a241cff2eec0445efbb", "repair_py": "06a105076c82c5aad77ed5e4701c30bca6320547f9703ac38d3e04c1a2730cdb"}
+
+-- what the repair record holds (hs_v1; the method's HE repair child writes the same fields, experiments/he/run_hx.py repair_main)
+  repair.json top-level keys: ['arm', 'attempt', 'certificate', 'certificate_config', 'code_sha', 'config', 'data', 'device_cap', 'device_peak_allocated_gib', 'device_peak_reserved_gib', 'device_warmup', 'ended_utc', 'env', 'eps', 'fallback_rule_run', 'frozen_commit', 'host_peak_rss_gib', 'initial_certificate', 'jit_cache', 'jit_cache_enabled', 'n_located', 'oracle', 'pair', 'passed', 'reason', 'role', 'rounds', 'run_id', 'schema', 'seconds_first_locate', 'seconds_repair', 'seconds_total', 'seconds_warmup', 'seconds_warmup_device', 'seconds_warmup_numba', 'source', 'status', 'status_in_run_fl', 'tier', 'wall_hit']
+  repair.json config (RepairConfig): {"eps": 0.05, "rho0": 100.0, "rho_factor": 10.0, "radius0": 1, "radius_step": 1, "max_rounds": 5, "max_inner": 300, "memory": 12, "g_tol": 0.001, "f_rtol": 1e-07, "stall_iters": 5, "wall_seconds": 1200.0, "tile_cells": 32768}
+  per round keys: ['certificate', 'inner', 'n_cells', 'n_extra_points', 'n_free', 'n_seed', 'radius', 'rho', 'round', 'seconds_certificate', 'seconds_solve']
+  per round inner (repair.lbfgs's record) keys: ['active_points', 'energy', 'energy_first', 'evaluations', 'g_inf', 'iterations', 'max_gap', 'max_gap_first', 'max_move_mm', 'min_j', 'min_j_first', 'n_moved', 'stop']
+  repair.npz members: ['nodes', 'values'] (nodes = RepairResult.attempt_nodes = the free nodes of the last round, sorted; values = their final u)
+
+-- dev 0438-0439 (field from local, repair.npz from local): checks all hold
+   sampled minimum 0.00014882466877494394 at a corner (set closed27), face distance 35; Gauss27 min 0.03571; body-centre min 0.04804 (repair_metrics 0.04804, |diff| 2.1e-17); certificate lower bound 1.239e-08; cells below .05/.01/.001: {'0.05': 34326, '0.01': 96, '0.001': 9}
+   the cell's 8 nodes: free 0 (outside), moved 0 (outside); penalised (touched) False; the corner's 4 nodes: free 0, moved 0; corner node free False
+   J at that point before the repair 0.00014882466877494394; after 0.00014882466877494394
+   free nodes 284059, moved 98300 (repair_metrics 98300); eps 0.05; rounds 1; scan 102 s
+   round 0: rho 100, radius 1, free 284059, penalised cells 432153, extra points 0; inner 300 it / 317 ev, stop inner_cap; E 2.229e+05 -> 187.3 (drop 2.227e+05); g_inf 5.101; min J on penalised points -4.602 -> 0.001521; max gap 4.652 -> 0.04848; active points 38447; certificate certified_feasible (0 infeasible)
+
+-- dev 0440-0441 (field from local, repair.npz from local): checks all hold
+   sampled minimum 0.001173142219675516 at a corner (set closed27), face distance 33; Gauss27 min 0.04842; body-centre min 0.09331 (repair_metrics 0.09331, |diff| 1.4e-16); certificate lower bound 2.386e-06; cells below .05/.01/.001: {'0.05': 38648, '0.01': 37, '0.001': 0}
+   the cell's 8 nodes: free 0 (outside), moved 0 (outside); penalised (touched) False; the corner's 4 nodes: free 0, moved 0; corner node free False
+   J at that point before the repair 0.001173142219675516; after 0.001173142219675516
+   free nodes 576687, moved 107115 (repair_metrics 107115); eps 0.05; rounds 2; scan 105 s
+   round 0: rho 100, radius 1, free 286309, penalised cells 426154, extra points 0; inner 300 it / 315 ev, stop inner_cap; E 2.145e+05 -> 219.3 (drop 2.143e+05); g_inf 1.318; min J on penalised points -2.655 -> 0.0004172; max gap 2.705 -> 0.04958; active points 40715; certificate infeasible (1 infeasible)
+   round 1: rho 1000, radius 2, free 576687, penalised cells 730563, extra points 53; inner 300 it / 311 ev, stop inner_cap; E 378.9 -> 222.4 (drop 156.5); g_inf 11.16; min J on penalised points -0.01098 -> 0.002749; max gap 0.06098 -> 0.04725; active points 40254; certificate certified_feasible (0 infeasible)
+
+-- dev 0449-0450 (field from local, repair.npz from local): checks all hold
+   sampled minimum 0.00012758612616906202 at a corner (set closed27), face distance 32; Gauss27 min 0.0222; body-centre min 0.03543 (repair_metrics 0.03543, |diff| 0); certificate lower bound 3.556e-07; cells below .05/.01/.001: {'0.05': 37949, '0.01': 54, '0.001': 8}
+   the cell's 8 nodes: free 0 (outside), moved 0 (outside); penalised (touched) False; the corner's 4 nodes: free 0, moved 0; corner node free False
+   J at that point before the repair 0.00012758612616906202; after 0.00012758612616906202
+   free nodes 668552, moved 114328 (repair_metrics 114328); eps 0.05; rounds 2; scan 103 s
+   round 0: rho 100, radius 1, free 327842, penalised cells 492643, extra points 0; inner 300 it / 323 ev, stop inner_cap; E 2.18e+05 -> 168.8 (drop 2.178e+05); g_inf 3.808; min J on penalised points -5.746 -> 0.0006333; max gap 5.796 -> 0.04937; active points 40873; certificate infeasible (1 infeasible)
+   round 1: rho 1000, radius 2, free 668552, penalised cells 846182, extra points 62; inner 300 it / 323 ev, stop inner_cap; E 355.8 -> 174.4 (drop 181.5); g_inf 13.84; min J on penalised points -0.002252 -> 0.01385; max gap 0.05225 -> 0.03615; active points 39403; certificate certified_feasible (0 infeasible)
+
+total seconds 315; peak RSS GiB 0.91

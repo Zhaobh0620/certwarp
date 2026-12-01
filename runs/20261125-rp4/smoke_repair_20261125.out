@@ -1,0 +1,15 @@
+Wed Nov 25 17:53:53 CST 2026
+Traceback (most recent call last):
+  File "<scratch>/smoke/smoke_rp4.py", line 16, in <module>
+    print('rc', m.repair_child(o))
+  File "/home/rmcfz/seq_vp_tag_results/rp4_v1/code/runs/20261125-rp4/run_rp4.py", line 304, in repair_child
+    check, bad = loaded_code_check()
+  File "/home/rmcfz/seq_vp_tag_results/rp4_v1/code/runs/20261125-rp4/run_rp4.py", line 177, in loaded_code_check
+    blob = _blob(p.read_bytes())
+  File "/home/rmcfz/miniconda3/envs/sci310/lib/python3.10/pathlib.py", line 1126, in read_bytes
+    with self.open(mode='rb') as f:
+  File "/home/rmcfz/miniconda3/envs/sci310/lib/python3.10/pathlib.py", line 1119, in open
+    return self._accessor.open(self, mode, buffering, encoding, errors,
+FileNotFoundError: [Errno 2] No such file or directory: '/home/rmcfz/seq_vp_tag_results/rp4_v1/code/_ops.py'
+Wed Nov 25 17:55:09 CST 2026
+exit 1

@@ -1,0 +1,15 @@
+== PH6 smoke A (development only): the position-keeping BL1 certificate on three xb_dev_v1 fields of pair 0438-0439 (T7 R/xb_dev_v1.tar)
+   reference: evalspec_v1/bl1_<arm>.json, holdout.certify_field_bl1 of the same u (2026-11-17, brain_nodes all true)
+   code: {"head": "af47f2529ef701abf3664aa75579866699526623", "dirty": false, "ph6_py": "d3aef02bd240ac34598f2f5b73e3ea9b4cc4328242f2e2cbd6b429cb95c6c222", "ph6_lib": "7b39167d867c3e041ff02ba8c63d7c0f90e25a40afe90a241cff2eec0445efbb", "repair_py": "06a105076c82c5aad77ed5e4701c30bca6320547f9703ac38d3e04c1a2730cdb"}
+  coverage: bayesreg/eval/metrics.py central_det (def at line [108]) keeps [2:-2, 2:-2, 2:-2] of the node (voxel) array (lines [117, 219]); counted nodes 2 <= i <= n-3 on each axis; a cell (lower-corner node (cz, cy, cx), cert_eval.cell_summary's ids) is in coverage iff its 8 nodes are, iff min(cz, nz-2-cz, cy, ny-2-cy, cx, nx-2-cx) >= 2; that min is the cell's distance to the nearest face in voxels (from its nearest node)
+-- ants_s (dev 0438-0439): certified cells 12 (record 12), uncertain 0 (record 0); lower bound -0.48331876317228806 (record -0.48331876317228806); checks all equal
+   in coverage 12, outside 0; face distance n 12; min 26; q25 38; median 40; q75 49.25; max 50; histogram 0:0 1:0 2:0 3-4:0 5-9:0 10-19:0 20+:12
+   central_det count <= 0 of the same d (smoke only, this script): 0; brain answers with this record's all-true mask (exists / all): yes / yes; seconds read 2.6, certificate 11.8
+-- fireants_greedy (dev 0438-0439): certified cells 5 (record 5), uncertain 0 (record 0); lower bound -0.09137677381711301 (record -0.09137677381711301); checks all equal
+   in coverage 5, outside 0; face distance n 5; min 61; q25 62; median 62; q75 62; max 62; histogram 0:0 1:0 2:0 3-4:0 5-9:0 10-19:0 20+:5
+   central_det count <= 0 of the same d (smoke only, this script): 0; brain answers with this record's all-true mask (exists / all): yes / yes; seconds read 2.1, certificate 5.6
+-- convexadam_v4seg (dev 0438-0439): certified cells 3122 (record 3122), uncertain 0 (record 0); lower bound -0.9297627583146154 (record -0.9297627583146154); checks all equal
+   in coverage 3122, outside 0; face distance n 3122; min 17; q25 40; median 48; q75 53; max 77; histogram 0:0 1:0 2:0 3-4:0 5-9:0 10-19:47 20+:3075
+   central_det count <= 0 of the same d (smoke only, this script): 1454; brain answers with this record's all-true mask (exists / all): yes / yes; seconds read 1.3, certificate 5.8
+
+total seconds 33; peak RSS GiB 1.31; numba threads 2

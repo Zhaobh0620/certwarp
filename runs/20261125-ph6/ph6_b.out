@@ -1,0 +1,31 @@
+== PH6 item B: the smallest sampled J of the method's 67 outputs and the repair
+   released: BZ 2026-11-25 约 5:45 PM CST 在问题框选'两条都做（推荐）'；总负责人 19:15 CST 放行（RP4 评测结束、v2 收尾结束之后）
+   code: {"head": "480f1065aece56c1a940705008927a435cdf2b84", "dirty": true, "ph6_py": "d3aef02bd240ac34598f2f5b73e3ea9b4cc4328242f2e2cbd6b429cb95c6c222", "ph6_lib": "7b39167d867c3e041ff02ba8c63d7c0f90e25a40afe90a241cff2eec0445efbb", "repair_py": "06a105076c82c5aad77ed5e4701c30bca6320547f9703ac38d3e04c1a2730cdb"}
+  repair.json top-level keys: ['attempt', 'certificate', 'certificate_config', 'config', 'data', 'decision', 'device_cap', 'device_warmup', 'ended_utc', 'env', 'eps', 'frozen_commit', 'initial_certificate', 'jit_cache', 'jit_cache_enabled', 'n_certify_calls', 'n_located', 'pair', 'passed', 'reason', 'role', 'rounds', 'schema', 'seconds_first_locate', 'seconds_repair', 'seconds_total', 'seconds_warmup', 'seconds_warmup_device', 'seconds_warmup_numba', 'settings_frozen', 'settings_sha256', 'source', 'status', 'wall_hit']
+  repair.json config (RepairConfig): {"eps": 0.05, "rho0": 100.0, "rho_factor": 10.0, "radius0": 1, "radius_step": 1, "max_rounds": 5, "max_inner": 300, "memory": 12, "g_tol": 0.001, "f_rtol": 1e-07, "stall_iters": 5, "wall_seconds": 1200.0, "tile_cells": 32768}
+  per round keys: ['certificate', 'inner', 'n_cells', 'n_extra_points', 'n_free', 'n_located', 'n_new_extra_points', 'n_seed', 'radius', 'rho', 'round', 'seconds_certificate', 'seconds_locate', 'seconds_solve']
+  per round inner (repair.lbfgs's record) keys: ['active_points', 'energy', 'energy_first', 'evaluations', 'g_inf', 'iterations', 'max_gap', 'max_gap_first', 'max_move_mm', 'min_j', 'min_j_first', 'n_moved', 'stop']
+  repair.npz members: ['nodes', 'values'] (nodes = RepairResult.attempt_nodes = the free nodes of the last round, sorted; values = their final u)
+
+-- OASIS hold-out: 50 outputs; point of the minimum {'corner': 50}
+  free-node class inner: 0; output value n 0
+     pre-repair value (0 known): n 0; pre <= 0: 0; pre == output bitwise: 0
+  free-node class edge: 2; output value n 2; min 4.837e-05; q25 6.525e-05; median 8.212e-05; q75 9.899e-05; max 0.0001159
+     pre-repair value (2 known): n 2; min 4.837e-05; q25 6.525e-05; median 8.212e-05; q75 9.899e-05; max 0.0001159; pre <= 0: 0; pre == output bitwise: 2
+  free-node class outside: 48; output value n 48; min 7.082e-06; q25 6.063e-05; median 0.0001431; q75 0.0002708; max 0.00115
+     pre-repair value (48 known): n 48; min 7.082e-06; q25 6.063e-05; median 0.0001431; q75 0.0002708; max 0.00115; pre <= 0: 0; pre == output bitwise: 48
+  moved-node class: {'inner': 0, 'edge': 1, 'outside': 49}; corner's 4 nodes moved > 0: 0
+  penalised (touched) cells holding the minimum: 2; of them output value < eps: 2
+  last round: stop {'inner_cap': 50}; min J on penalised points n 50; min 4.837e-05; q25 0.0008306; median 0.002793; q75 0.003912; max 0.01528; max gap n 50; min 0.03472; q25 0.04609; median 0.04721; q75 0.04917; max 0.04995; active points n 50; min 1.945e+04; q25 3.33e+04; median 3.788e+04; q75 4.221e+04; max 4.932e+04; g_inf n 50; min 1.124; q25 3.287; median 6.35; q75 9.498; max 84.05
+
+-- LPBA40 second test set: 17 outputs; point of the minimum {'corner': 17}
+  free-node class inner: 0; output value n 0
+     pre-repair value (0 known): n 0; pre <= 0: 0; pre == output bitwise: 0
+  free-node class edge: 0; output value n 0
+     pre-repair value (0 known): n 0; pre <= 0: 0; pre == output bitwise: 0
+  free-node class outside: 17; output value n 17; min 6.578e-06; q25 6.141e-05; median 0.000207; q75 0.000437; max 0.0007633
+     pre-repair value (17 known): n 17; min 6.578e-06; q25 6.141e-05; median 0.000207; q75 0.000437; max 0.0007633; pre <= 0: 0; pre == output bitwise: 17
+  penalised (touched) cells holding the minimum: 0; of them output value < eps: 0
+  last round: stop {'inner_cap': 17}; min J on penalised points n 17; min 0.00119; q25 0.001737; median 0.003456; q75 0.004459; max 0.01239; max gap n 17; min 0.03761; q25 0.04554; median 0.04654; q75 0.04826; max 0.04881; active points n 17; min 6052; q25 2.158e+04; median 2.542e+04; q75 3.113e+04; max 5.188e+04; g_inf n 17; min 1.057; q25 3.964; median 9.729; q75 32.94; max 108
+
+total seconds 7181; peak RSS GiB 0.97
