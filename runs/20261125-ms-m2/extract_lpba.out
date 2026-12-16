@@ -1,0 +1,22 @@
+D /home/rmcfz/seq_vp_tag_results/lpba40_test_v1/eval/decision.json sha256 a0596c5fd5d7b74bc4ab606627797ea50042c0741a864b83752b263e78766cfe (as recorded in runs/20261122-lpba-result/result.md and decision_log line 824)
+LP runs/20261122-lpba-result/result.md sha256 8104dc342e9b095a21d25d480c4a9668c923c1efc6ead1571a3cf36b3f05f706
+L1 configc: mean -0.0274 [-0.0353, -0.0196] wins 1/17; adjusted p sup/inf/eq 1/0.0005/1 ; verdict inferior; guard U 0.0331 holds False
+L1 ants_s: mean -0.0490 [-0.0557, -0.0421] wins 0/17; adjusted p sup/inf/eq 1/0.0005/1 ; verdict inferior; guard U 0.0438 holds False
+L1 fireants_greedy: mean -0.0176 [-0.0230, -0.0119] wins 1/17; adjusted p sup/inf/eq 1/0.000981/1 ; verdict inferior; guard U 0.0282 holds False
+L1 fireants_syn: mean +0.0083 [+0.0027, +0.0139] wins 12/17; adjusted p sup/inf/eq 0.684/1/1 ; verdict inconclusive; guard U 0.0347 holds False
+L1 convexadam_v4seg: mean -0.0001 [-0.0044, +0.0039] wins 10/17; adjusted p sup/inf/eq 1/1/0.000837 ; verdict equivalent; guard U 0.0432 holds False
+L2 configc: mean -0.0271 [-0.0347, -0.0194] wins 1/17; adjusted p sup/inf/eq 1/0.0005/1 ; verdict inferior; guard U 0.0331 holds False
+L2 ants_s: mean -0.0477 [-0.0544, -0.0409] wins 0/17; adjusted p sup/inf/eq 1/0.0005/1 ; verdict inferior; guard U 0.0438 holds False
+L2 fireants_greedy: mean -0.0168 [-0.0221, -0.0112] wins 2/17; adjusted p sup/inf/eq 1/0.00146/1 ; verdict inferior; guard U 0.0282 holds False
+L2 fireants_syn: mean +0.0084 [+0.0030, +0.0137] wins 12/17; adjusted p sup/inf/eq 0.622/1/1 ; verdict inconclusive; guard U 0.0347 holds False
+L2 convexadam_v4seg: mean -0.0002 [-0.0043, +0.0037] wins 10/17; adjusted p sup/inf/eq 1/1/0.000577 ; verdict equivalent; guard U 0.0432 holds False
+wrote runs/20261125-ms-m2/lpba_verdicts.csv (10 rows) sha256 deafd521fc3e8ac48a94fbbbea44abef0eed79c924a486f037e3bf8782cb1a1c
+LP section 2 vs D: identity lpba54/lpba56, and for each comparator the differences of lpba54, lpba56, official Dice, HD95, official SDlogJ and J < .5 agree to the printed precision
+method: lpba54 0.6747 lpba56 0.6804 HD95 6.607 SDlogJ 0.0812 J<.5 16.25% pass 17/17
+configc: lpba54 0.7022 lpba56 0.7074 HD95 6.429 SDlogJ 0.0558 J<.5 13.27% pass 17/17
+ants_s: lpba54 0.7237 lpba56 0.7281 HD95 6.073 SDlogJ 0.0448 J<.5 6.19% pass 2/17
+fireants_greedy: lpba54 0.6923 lpba56 0.6971 HD95 6.883 SDlogJ 0.0658 J<.5 8.49% pass 17/17
+fireants_syn: lpba54 0.6664 lpba56 0.6720 HD95 6.973 SDlogJ 0.0533 J<.5 4.17% pass 17/17
+convexadam_v4seg: lpba54 0.6749 lpba56 0.6806 HD95 6.412 SDlogJ 0.0432 J<.5 2.08% pass 0/17
+identity: lpba54 0.5303 lpba56 0.5398 (not written to the csv)
+wrote runs/20261125-ms-m2/lpba_absolute.csv (6 rows) sha256 3759e497082f7d170609d54a90022ea8b202d8784af9deae21589f159669585d

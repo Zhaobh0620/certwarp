@@ -1,0 +1,46 @@
+== PH6 item A, summary regenerated (v2) from the formal run's per-field table and a_cells; no field read, no T7 member read
+   why: the run's summary (ph6_a.out, ph6_a_by_arm.csv, run_a.log) read its list rows one column off; the per-field tables are right and are the input here
+   code: {"head": "b2df24c413bbd9034cf89166c75f59c5ff8f779c", "dirty": false, "ph6_py": "079c71e947293ae808cb64216cc8091b6351d8a59781011db696738ba7a2bf8d", "ph6_lib": "7b39167d867c3e041ff02ba8c63d7c0f90e25a40afe90a241cff2eec0445efbb", "repair_py": "06a105076c82c5aad77ed5e4701c30bca6320547f9703ac38d3e04c1a2730cdb"}
+   input a_fields_private.csv: sha256 6dfdf6b9d4ce90d4d46774313ab011bcf8ab9cb385037c5b21ecd582f9ba7558
+   input ph6_a_fields.csv (run): sha256 2f943174d0bf2aca27cc0d82df101c6cd096d29705ba7275bc6cd19146e73c42
+   input ph6_a.out (run): sha256 9b845df4b221e9e369856aef3a2ec737632e2ccf59fba4689dd7c8262bdffcf8
+   input ph6_a_by_arm.csv (run): sha256 ed6a3380eb8aaab7bf91d1b496774b7343412a9d201f1de2b6dd9f1d30d1b69e
+  coverage: bayesreg/eval/metrics.py central_det (def at line [108]) keeps [2:-2, 2:-2, 2:-2] of the node (voxel) array (lines [117, 219]); counted nodes 2 <= i <= n-3 on each axis; a cell (lower-corner node (cz, cy, cx), cert_eval.cell_summary's ids) is in coverage iff its 8 nodes are, iff min(cz, nz-2-cz, cy, ny-2-cy, cx, nx-2-cx) >= 2; that min is the cell's distance to the nearest face in voxels (from its nearest node)
+   checks: 228 fields {'oasis': 213, 'lpba': 15}; each row's cell count = the stored cell ids = in + out of coverage; the distances recomputed from the cell ids on each pair's grid (line.json) equal the stored ones; the brain answers recomputed equal; ph6_a_fields.csv (run) = a_fields_private.csv without the pair column
+  per configuration: fields | with >= 1 certified cell in coverage | all in coverage | none in coverage | certified cells: all / in coverage / out of coverage | fields with certified cells in the brain mask (record) / those cells | exists brain & coverage yes / no / undetermined | all certified brain cells in coverage yes / no / undetermined (n/a)
+  oasis ants_s: 49 | 49 | 49 | 0 | 966 / 966 / 0 | 49 / 683 | 49 / 0 / 0 | 49 / 0 / 0 (0)
+     face distance of the certified cells: n 966; min 9; q25 30; median 39; q75 45; max 72; histogram 0:0 1:0 2:0 3-4:0 5-9:2 10-19:19 20+:945; per-field minimum: n 49; min 9; q25 23; median 25; q75 32; max 44
+  oasis fireants_greedy: 5 | 5 | 5 | 0 | 9 / 9 / 0 | 3 / 4 | 3 / 2 / 0 | 3 / 0 / 0 (2)
+     face distance of the certified cells: n 9; min 44; q25 48; median 48; q75 53; max 67; histogram 0:0 1:0 2:0 3-4:0 5-9:0 10-19:0 20+:9; per-field minimum: n 5; min 44; q25 46; median 48; q75 53; max 67
+  oasis ants_so: 49 | 49 | 49 | 0 | 1025 / 1025 / 0 | 47 / 713 | 47 / 2 / 0 | 47 / 0 / 0 (2)
+     face distance of the certified cells: n 1025; min 10; q25 30; median 38; q75 45; max 74; histogram 0:0 1:0 2:0 3-4:0 5-9:0 10-19:33 20+:992; per-field minimum: n 49; min 10; q25 20; median 26; q75 33; max 71
+  oasis deeds: 23 | 23 | 23 | 0 | 44 / 44 / 0 | 14 / 26 | 14 / 9 / 0 | 14 / 0 / 0 (9)
+     face distance of the certified cells: n 44; min 10; q25 26; median 32.5; q75 44; max 63; histogram 0:0 1:0 2:0 3-4:0 5-9:0 10-19:6 20+:38; per-field minimum: n 23; min 10; q25 26.5; median 31; q75 43.5; max 52
+  oasis unigradicon_io: 4 | 4 | 4 | 0 | 367 / 367 / 0 | 4 / 197 | 4 / 0 / 0 | 4 / 0 / 0 (0)
+     face distance of the certified cells: n 367; min 20; q25 39; median 46; q75 52; max 71; histogram 0:0 1:0 2:0 3-4:0 5-9:0 10-19:0 20+:367; per-field minimum: n 4; min 20; q25 20; median 21; q75 22; max 22
+  oasis unigradicon_noio: 7 | 7 | 7 | 0 | 472 / 472 / 0 | 7 / 133 | 7 / 0 / 0 | 7 / 0 / 0 (0)
+     face distance of the certified cells: n 472; min 8; q25 42; median 50; q75 56; max 75; histogram 0:0 1:0 2:0 3-4:0 5-9:1 10-19:0 20+:471; per-field minimum: n 7; min 8; q25 20.5; median 21; q75 23.5; max 32
+  oasis voxelmorph: 41 | 41 | 41 | 0 | 471 / 471 / 0 | 31 / 231 | 31 / 10 / 0 | 31 / 0 / 0 (10)
+     face distance of the certified cells: n 471; min 19; q25 34; median 44; q75 51; max 75; histogram 0:0 1:0 2:0 3-4:0 5-9:0 10-19:1 20+:470; per-field minimum: n 41; min 19; q25 27; median 37; q75 41; max 74
+  oasis fireants_greedy_eq: 5 | 5 | 5 | 0 | 5 / 5 / 0 | 2 / 2 | 2 / 3 / 0 | 2 / 0 / 0 (3)
+     face distance of the certified cells: n 5; min 44; q25 46; median 47; q75 48; max 53; histogram 0:0 1:0 2:0 3-4:0 5-9:0 10-19:0 20+:5; per-field minimum: n 5; min 44; q25 46; median 47; q75 48; max 53
+  oasis fireants_syn_eq: 27 | 27 | 27 | 0 | 199 / 199 / 0 | 21 / 147 | 21 / 6 / 0 | 21 / 0 / 0 (6)
+     face distance of the certified cells: n 199; min 15; q25 30.5; median 37; q75 45; max 69; histogram 0:0 1:0 2:0 3-4:0 5-9:0 10-19:13 20+:186; per-field minimum: n 27; min 15; q25 23.5; median 34; q75 40; max 51
+  oasis unigradicon_io_eq: 3 | 3 | 3 | 0 | 392 / 392 / 0 | 3 / 287 | 3 / 0 / 0 | 3 / 0 / 0 (0)
+     face distance of the certified cells: n 392; min 17; q25 35; median 41.5; q75 48; max 71; histogram 0:0 1:0 2:0 3-4:0 5-9:0 10-19:2 20+:390; per-field minimum: n 3; min 17; q25 19; median 21; q75 21; max 21
+  lpba ants_s: 15 | 15 | 15 | 0 | 48 / 48 / 0 | 15 / 48 | 15 / 0 / 0 | 15 / 0 / 0 (0)
+     face distance of the certified cells: n 48; min 32; q25 46; median 54; q75 62; max 76; histogram 0:0 1:0 2:0 3-4:0 5-9:0 10-19:0 20+:48; per-field minimum: n 15; min 32; q25 47; median 50; q75 57.5; max 75
+  oasis TOTAL: 213 | 213 | 213 | 0 | 3950 / 3950 / 0 | 181 / 2423 | 181 / 32 / 0 | 181 / 0 / 0 (32)
+     face distance of the certified cells: n 3950; min 8; q25 32; median 41; q75 48; max 75; histogram 0:0 1:0 2:0 3-4:0 5-9:3 10-19:74 20+:3873; per-field minimum: n 213; min 8; q25 23; median 28; q75 39; max 74
+  lpba TOTAL: 15 | 15 | 15 | 0 | 48 / 48 / 0 | 15 / 48 | 15 / 0 / 0 | 15 / 0 / 0 (0)
+     face distance of the certified cells: n 48; min 32; q25 46; median 54; q75 62; max 76; histogram 0:0 1:0 2:0 3-4:0 5-9:0 10-19:0 20+:48; per-field minimum: n 15; min 32; q25 47; median 50; q75 57.5; max 75
+  both TOTAL: 228 | 228 | 228 | 0 | 3998 / 3998 / 0 | 196 / 2471 | 196 / 32 / 0 | 196 / 0 / 0 (32)
+     face distance of the certified cells: n 3998; min 8; q25 32; median 42; q75 48; max 76; histogram 0:0 1:0 2:0 3-4:0 5-9:3 10-19:74 20+:3921; per-field minimum: n 228; min 8; q25 23; median 29.5; q75 40; max 75
+
+  record split (certified cells in the brain mask > 0 / = 0, from the record) x coverage (all in / mixed / none in):
+  oasis brain cells > 0: 181 fields; all in coverage 181; mixed 0; none in coverage 0; exists brain & coverage yes / no / undetermined 181 / 0 / 0
+  oasis brain cells = 0: 32 fields; all in coverage 32; mixed 0; none in coverage 0; exists brain & coverage yes / no / undetermined 0 / 32 / 0
+  lpba brain cells > 0: 15 fields; all in coverage 15; mixed 0; none in coverage 0; exists brain & coverage yes / no / undetermined 15 / 0 / 0
+  lpba brain cells = 0: 0 fields; all in coverage 0; mixed 0; none in coverage 0; exists brain & coverage yes / no / undetermined 0 / 0 / 0
+
+  the run's ph6_a_by_arm.csv, 'both TOTAL' row, against the right values: fields_some_in 196 (right 228); fields_all_in 0 (right 228); fields_none_in 32 (right 0); cells_in 2471 (right 3998); cells_out 3998 (right 0); fields_brain_gt0 0 (right 196); exists_yes 0 (right 196); all_yes 196 (right 196); field_min_dist_median 0.0 (right 29.5)
